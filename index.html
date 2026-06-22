@@ -898,7 +898,7 @@ async function loadExpenses() {
     const res = await fetch(DB_URL + '.json');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    expenses = data ? Object.values(data).sort((a, b) => b.id - a.id) : [];
+    expenses = data ? Object.values(data).filter(e => e && e.id && e.name && typeof e.twdAmount === 'number').sort((a, b) => b.id - a.id) : [];
     renderAll();
     setBadge('ok', '已同步 ✓');
     document.getElementById('lastSync').textContent = '最後同步：' + new Date().toLocaleTimeString('zh-TW');
