@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏔️ 尼泊爾 2026–2027 旅遊手冊</title>
+<style>
+  :root {
+    --bg: #F7F3EE;
+    --card: #FFFFFF;
+    --primary: #C0612A;     /* 泥土橙 */
+    --primary-light: #E8846A;
+    --accent: #2E6B8A;      /* 喜馬拉雅藍 */
+    --accent-light: #D4EAF5;
+    --dark: #2A2217;
+    --mid: #6B5E4E;
+    --light: #BFB3A4;
+    --green: #4A7C59;
+    --warn: #B85C38;
+    --tab-h: 56px;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--dark); font-family: -apple-system, 'Helvetica Neue', sans-serif; font-size: 15px; line-height: 1.6; }
+
+  /* NAV */
+  .sticky-nav { position: sticky; top: 0; z-index: 100; background: var(--dark); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .sticky-nav::-webkit-scrollbar { display: none; }
+  .sticky-nav ul { display: inline-flex; list-style: none; min-width: 100%; }
+  .sticky-nav li a { display: block; padding: 0 14px; height: var(--tab-h); line-height: var(--tab-h); color: var(--light); font-size: 13px; font-weight: 600; text-decoration: none; letter-spacing: 0.02em; border-bottom: 3px solid transparent; transition: all .2s; }
+  .sticky-nav li a.active, .sticky-nav li a:hover { color: var(--primary-light); border-bottom-color: var(--primary); }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #1a1208 0%, #2E4A5A 60%, var(--accent) 100%); color: white; padding: 48px 20px 36px; text-align: center; }
+  .hero .flag { font-size: 48px; margin-bottom: 12px; }
+  .hero h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+  .hero .sub { color: rgba(255,255,255,0.65); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero .crew { margin-top: 20px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .crew-badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 4px 14px; font-size: 13px; }
+
+  /* OVERVIEW STRIP */
+  .overview { background: var(--primary); color: white; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .overview::-webkit-scrollbar { display: none; }
+  .ov-item { flex: 0 0 auto; padding: 16px 20px; text-align: center; min-width: 100px; border-right: 1px solid rgba(255,255,255,0.2); }
+  .ov-item:last-child { border-right: none; }
+  .ov-num { font-size: 22px; font-weight: 800; }
+  .ov-label { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+  /* SECTION */
+  section { padding: 0; }
+  .section-inner { max-width: 680px; margin: 0 auto; padding: 32px 16px; }
+  .section-title { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .section-title::before { content: ''; display: block; width: 4px; height: 22px; background: var(--primary); border-radius: 2px; }
+
+  /* DAY CARDS */
+  .day-card { background: var(--card); border-radius: var(--radius); margin-bottom: 12px; border: 1px solid #E8E0D8; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .day-header { padding: 14px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+  .day-date { background: var(--primary); color: white; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .day-title { font-weight: 700; font-size: 15px; flex: 1; }
+  .day-subtitle { font-size: 12px; color: var(--mid); }
+  .day-chevron { color: var(--light); font-size: 18px; transition: transform .25s; flex-shrink: 0; }
+  .day-card.open .day-chevron { transform: rotate(90deg); }
+  .day-body { display: none; padding: 0 16px 16px; border-top: 1px solid #F0E8E0; }
+  .day-card.open .day-body { display: block; }
+
+  .activity { margin-top: 12px; padding: 10px 12px; background: var(--bg); border-radius: 8px; border-left: 3px solid var(--primary-light); }
+  .activity.flight { border-left-color: var(--accent); background: var(--accent-light); }
+  .activity.trek { border-left-color: var(--green); background: #EDF5F0; }
+  .activity.hotel { border-left-color: #8B6914; background: #FDF6E3; }
+  .activity-title { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+  .activity-detail { font-size: 13px; color: var(--mid); }
+  .activity-detail a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+  /* TREK ELEVATION */
+  .trek-section { background: #1a2a1a; color: white; border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .trek-section h3 { color: #7BC87A; font-size: 16px; margin-bottom: 14px; }
+  .elevation-chart { display: flex; align-items: flex-end; gap: 3px; height: 80px; margin-bottom: 8px; }
+  .elev-bar-wrap { display: flex; flex-direction: column; align-items: center; flex: 1; }
+  .elev-bar { background: linear-gradient(to top, #2E6B3A, #7BC87A); border-radius: 3px 3px 0 0; width: 100%; transition: height .3s; }
+  .elev-label { font-size: 9px; color: rgba(255,255,255,0.6); margin-top: 4px; text-align: center; }
+  .elev-m { font-size: 9px; color: #7BC87A; margin-bottom: 2px; }
+
+  .trek-day { margin-top: 12px; padding: 10px 12px; background: rgba(255,255,255,0.07); border-radius: 8px; }
+  .trek-day-title { color: #7BC87A; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .trek-day-detail { font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.7; }
+  .trek-tip { font-size: 11px; color: #FFD580; margin-top: 4px; }
+
+  /* INFO CARDS */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 400px) { .info-grid { grid-template-columns: 1fr; } }
+  .info-card { background: var(--card); border-radius: var(--radius); padding: 16px; border: 1px solid #E8E0D8; }
+  .info-card h4 { font-size: 13px; font-weight: 800; color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .info-card ul { list-style: none; }
+  .info-card ul li { font-size: 13px; padding: 4px 0; border-bottom: 1px solid #F0E8E0; color: var(--mid); }
+  .info-card ul li:last-child { border-bottom: none; }
+  .info-card ul li strong { color: var(--dark); }
+
+  /* TABLE */
+  .resp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  .resp-table th { background: var(--dark); color: white; padding: 8px 10px; text-align: left; font-size: 12px; }
+  .resp-table td { padding: 8px 10px; border-bottom: 1px solid #EEE; vertical-align: top; }
+  .resp-table tr:last-child td { border-bottom: none; }
+  .resp-table tr:nth-child(even) td { background: var(--bg); }
+
+  /* TIPS */
+  .tip-box { background: var(--accent-light); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 13px; }
+  .tip-box strong { color: var(--accent); }
+  .warn-box { background: #FFF3EE; border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 13px; }
+  .warn-box strong { color: var(--warn); }
+
+  /* EXPENSE TRACKER */
+  .expense-section { background: var(--dark); color: white; padding: 32px 16px; }
+  .expense-inner { max-width: 680px; margin: 0 auto; }
+  .exp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .exp-title { font-size: 20px; font-weight: 800; color: white; }
+  .exp-sync { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  .person-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .ptab { padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: rgba(255,255,255,0.6); font-size: 13px; cursor: pointer; transition: all .2s; }
+  .ptab.active { background: var(--primary); border-color: var(--primary); color: white; font-weight: 700; }
+
+  .exp-form { background: rgba(255,255,255,0.08); border-radius: var(--radius); padding: 16px; margin-bottom: 20px; }
+  .exp-form label { font-size: 12px; color: rgba(255,255,255,0.6); display: block; margin-bottom: 4px; margin-top: 10px; }
+  .exp-form label:first-child { margin-top: 0; }
+  .exp-form input, .exp-form select, .exp-form textarea {
+    width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 10px 12px; color: white; font-size: 14px; outline: none;
+  }
+  .exp-form input::placeholder { color: rgba(255,255,255,0.3); }
+  .exp-form input:focus, .exp-form select:focus { border-color: var(--primary-light); }
+  .exp-form select option { background: #2A2217; }
+  .exp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .add-btn { width: 100%; margin-top: 14px; background: var(--primary); color: white; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .2s; }
+  .add-btn:hover { background: var(--primary-light); }
+
+  .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+  .sum-card { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 14px; text-align: center; }
+  .sum-name { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .sum-amount { font-size: 20px; font-weight: 800; color: #7BC87A; }
+  .sum-total { background: rgba(192,97,42,0.2); border: 1px solid var(--primary); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+  .split-card { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+  .split-card h4 { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+  .split-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
+  .split-name { font-size: 13px; }
+  .split-amt { font-size: 14px; font-weight: 700; }
+  .split-amt.owe { color: #FF8080; }
+  .split-amt.receive { color: #7BC87A; }
+
+  .expense-list { margin-top: 16px; }
+  .exp-item { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+  .exp-emoji { font-size: 20px; flex-shrink: 0; }
+  .exp-info { flex: 1; min-width: 0; }
+  .exp-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .exp-meta { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .exp-amount { font-size: 16px; font-weight: 800; color: var(--primary-light); flex-shrink: 0; }
+  .exp-del { background: none; border: none; color: rgba(255,255,255,0.3); font-size: 16px; cursor: pointer; padding: 4px; flex-shrink: 0; }
+  .exp-del:hover { color: #FF8080; }
+
+  .cat-badge { display: inline-block; background: rgba(255,255,255,0.12); border-radius: 4px; padding: 1px 6px; font-size: 10px; margin-right: 4px; }
+  .loading-msg { text-align: center; color: rgba(255,255,255,0.4); padding: 20px; font-size: 13px; }
+  .sync-badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 10px; background: rgba(123,200,122,0.2); color: #7BC87A; }
+  .sync-badge.syncing { background: rgba(255,180,0,0.2); color: #FFD580; }
+  .sync-badge.error { background: rgba(255,100,80,0.2); color: #FF8080; }
+
+  /* SECTION TABS VISIBILITY */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Responsive */
+  @media (max-width: 400px) {
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+    .exp-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <ul>
+    <li><a href="#itinerary" class="nav-link active" data-tab="itinerary">📅 行程</a></li>
+    <li><a href="#info" class="nav-link" data-tab="info">📋 實用資訊</a></li>
+    <li><a href="#transport" class="nav-link" data-tab="transport">✈️ 交通</a></li>
+    <li><a href="#food" class="nav-link" data-tab="food">🍛 飲食</a></li>
+    <li><a href="#money" class="nav-link" data-tab="money">💵 換錢</a></li>
+    <li><a href="#packing" class="nav-link" data-tab="packing">🎒 打包</a></li>
+    <li><a href="#expense" class="nav-link" data-tab="expense">🧾 記帳</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="flag">🏔️</div>
+  <h1>尼泊爾 2026–2027</h1>
+  <p class="sub">12/24 – 01/04 &nbsp;·&nbsp; 香港 → 加德滿都 → 博卡拉 → 普恩山</p>
+  <div class="crew">
+    <span class="crew-badge">🔴 Red</span>
+    <span class="crew-badge">🟤 Wallace</span>
+    <span class="crew-badge">🟡 Coco</span>
+    <span class="crew-badge">🔵 小爛</span>
+  </div>
+</div>
+
+<div class="overview">
+  <div class="ov-item"><div class="ov-num">12</div><div class="ov-label">晚</div></div>
+  <div class="ov-item"><div class="ov-num">4</div><div class="ov-label">人同行</div></div>
+  <div class="ov-item"><div class="ov-num">4</div><div class="ov-label">天健行</div></div>
+  <div class="ov-item"><div class="ov-num">3210m</div><div class="ov-label">最高點</div></div>
+  <div class="ov-item"><div class="ov-num">5</div><div class="ov-label">個城市</div></div>
+</div>
+
+<!-- ===================== ITINERARY ===================== -->
+<div id="itinerary" class="tab-content active">
+<div class="section-inner">
+  <div class="section-title">完整行程</div>
+
+  <!-- 12/24 -->
+  <div class="day-card open">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-date">12/24 Thu</span>
+      <div><div class="day-title">出發！飛香港</div><div class="day-subtitle">Red + Wallace 先行</div></div>
+      <span class="day-chevron">›</span>
+    </div>
+    <div class="day-body">
+      <div class="activity flight">
+        <div class="activity-title">✈️ CX0531 台北 → 香港</div>
+        <div class="activity-detail">TPE T1 出發 20:15 → HKG T1 抵達 22:20</div>
+      </div>
+      <div class="activity hotel">
+        <div class="activity-title">🏨 宏洋旅店</div>
+        <div class="activity-detail">NT1,948 / HK$483（原價535）不含早餐・待付<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=宏洋旅店+香港" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12/25 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-date">12/25 Fri</span>
+      <div><div class="day-title">聖誕快閃香港 → 加德滿都</div><div class="day-subtitle">Coco + 小爛 在 KTM 會合</div></div>
+      <span class="day-chevron">›</span>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-title">🌆 香港聖誕快閃</div>
+        <div class="activity-detail">逛到傍晚，建議維多利亞港一帶或尖沙咀聖誕裝飾打卡</div>
+      </div>
+      <div class="activity flight">
+        <div class="activity-title">✈️ CX0603 香港 → 加德滿都</div>
+        <div class="activity-detail">HKG T1 出發 18:20 → KTM TI 抵達 21:30<br>💡 預約機場接送前往 Bhaktapur</div>
+      </div>
+      <div class="activity hotel">
+        <div class="activity-title">🏨 Hotel Traditional（巴克塔普爾）</div>
+        <div class="activity-detail">NT6,061 / 兩房兩晚含早餐・現場付<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Traditional+Bhaktapur+Nepal" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12/26 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-date">12/26 Sat</span>
+      <div><div class="day-title">🏛️ 巴克塔普爾古城悠閒遊</div><div class="day-subtitle">世界文化遺產・四人同行</div></div>
+      <span class="day-chevron">›</span>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-title">🕌 巴克塔普爾杜巴廣場（Durbar Square）</div>
+        <div class="activity-detail">世界文化遺產，55 窗宮殿、帕格底廟是重點拍照點。入場約 USD 15。<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Bhaktapur+Durbar+Square+Nepal" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🎨 陶器廣場（Pottery Square）</div>
+        <div class="activity-detail">當地傳統陶器製作，可觀看職人現場示範，也是必拍角落<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Pottery+Square+Bhaktapur+Nepal" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🍮 必吃：Juju Dhau 國王優格</div>
+        <div class="activity-detail">巴克塔普爾名物，陶碗盛裝的特製優格，濃郁甜滑。隨處可見小店</div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🌅 塔丘帕廣場（Taumadhi Square）</div>
+        <div class="activity-detail">紐阿塔拉廟是全尼泊爾最高的分層廟，夕陽時分最美<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Taumadhi+Square+Bhaktapur" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12/27 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-date">12/27 Sun</span>
+      <div><div class="day-title">✈️ 飛博卡拉・湖區初探</div><div class="day-subtitle">飛行傘現場購買</div></div>
+      <span class="day-chevron">›</span>
+    </div>
+    <div class="day-body">
+      <div class="activity flight">
+        <div class="activity-title">✈️ U4 605 加德滿都 → 博卡拉</div>
+        <div class="activity-detail">KTM 出發 09:05 → PKR 抵達 09:30（僅25分鐘）</div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🪂 飛行傘（Paragliding）</div>
+        <div class="activity-detail">博卡拉是全球最佳飛行傘地點之一！現場到 Lakeside 的代理門市購買較划算。平均約 USD 70–100 / 人，約 30 分鐘。<br>建議找有執照的公司：<strong>Sunrise Paragliding</strong> 口碑不錯<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Paragliding+Pokhara+Nepal" target="_blank">📍 飛行傘集散區</a>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🏔️ 世界和平塔（World Peace Pagoda）</div>
+        <div class="activity-detail">俯瞰費瓦湖全景，遠眺安娜普納山系，黃昏時分超美<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=World+Peace+Pagoda+Pokhara" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🌊 費瓦湖划船（Phewa Lake）</div>
+        <div class="activity-detail">租一艘木船划到湖中央，安娜普納倒影絕美。約 NPR 500–800 / 小時<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Phewa+Lake+Pokhara" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity hotel">
+        <div class="activity-title">🏨 Majestic Lake Front Hotel</div>
+        <div class="activity-detail">NT4,554 / 兩房含早餐・現場付<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Majestic+Lake+Front+Hotel+Pokhara" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12/28 – 12/31 普恩山健行 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-date">12/28–31</span>
+      <div><div class="day-title">🥾 普恩山健行四天三夜</div><div class="day-subtitle">Nayapul → Ulleri → Ghorepani → Poon Hill → Ghandruk</div></div>
+      <span class="day-chevron">›</span>
+    </div>
+    <div class="day-body">
+      <div class="trek-section">
+        <h3>🗺️ 路線海拔示意</h3>
+        <div class="elevation-chart" id="elevChart"></div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.4); text-align:center;">← 出發點 Nayapul 1070m &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 最高點 Poon Hill 3210m →</div>
+
+        <div class="trek-day">
+          <div class="trek-day-title">Day 1（12/28）│ 博卡拉 → Nayapul → Tikhedhunga → Ulleri（1,960m）</div>
+          <div class="trek-day-detail">
+            搭 Jeep 約 1.5–2 小時抵 Nayapul 辦理 ACAP + TIMS 許可證後起步。前段是寬闊碎石路，後段開始上坡爬升進 Tikhedhunga。<br>
+            ⏱ 步行約 5–6 小時 │ 爬升約 +900m
+          </div>
+          <div class="trek-tip">📸 拍照點：沿途 Modi Khola 河谷景色、吊橋、梯田</div>
+          <div class="trek-tip">🍽 推薦：Dal Bhat（尼泊爾傳統豆飯套餐）· Tea House 吃到飽</div>
+        </div>
+
+        <div class="trek-day">
+          <div class="trek-day-title">Day 2（12/29）│ Ulleri → Ghorepani（2,874m）</div>
+          <div class="trek-day-detail">
+            全程最硬的一天！傳說中的「地獄天梯」從 Tikhedhunga 一路延伸約 3,800 級石梯，穿越杜鵑花森林，慢慢爬、不要比速度。<br>
+            ⏱ 步行約 4–5 小時 │ 爬升約 +900m
+          </div>
+          <div class="trek-tip">📸 拍攝點：Ulleri 村落石板屋、杜鵑樹林小徑（12月可能部分凋落）</div>
+          <div class="trek-tip">❄️ Ghorepani 海拔近 2,900m，夜晚很冷，記得帶羽絨外套！晚上圍在 Tea House 的火爐喝奶茶</div>
+          <div class="trek-tip">🌠 前一晚下大雨 = 隔天必定晴空萬里，這是在地人與山神的默契 😄</div>
+        </div>
+
+        <div class="trek-day">
+          <div class="trek-day-title">Day 3（12/30）│ Ghorepani → Poon Hill 日出（3,210m）→ Ghandruk（1,940m）</div>
+          <div class="trek-day-detail">
+            <strong>凌晨 4:00</strong> 帶頭燈出發，45–60 分鐘登頂 Poon Hill！看安娜普納山系連綿金色日出，Dhaulagiri 8167m、Annapurna I 8091m、魚尾峰 6993m 全入鏡。下山回 Ghorepani 吃早餐後，穿越杜鵑森林下降到 Ghandruk 村落。<br>
+            ⏱ 全天約 7–8 小時
+          </div>
+          <div class="trek-tip">📸 必拍：Poon Hill 頂上 180° 雪山日出全景、經文串旗（Prayer Flag）配山脈</div>
+          <div class="trek-tip">🌡 頂上冬天可能有 5–10cm 積雪，鞋子要有止滑！至少抵達前 30 分鐘佔位</div>
+          <div class="trek-tip">🏘 Ghandruk：Gurung 族傳統石板屋村落，是整條路線文化氛圍最濃的地方</div>
+        </div>
+
+        <div class="trek-day">
+          <div class="trek-day-title">Day 4（12/31）│ Ghandruk → Nayapul → 博卡拉・跨年！</div>
+          <div class="trek-day-detail">
+            最後一段輕鬆下山，約 4–5 小時抵 Nayapul，搭車回博卡拉，回飯店梳洗，Majestic Lake Front Hotel 湖邊跨年 🎆<br>
+            ⏱ 步行約 4–5 小時（下坡為主）
+          </div>
+          <div class="trek-tip">🎆 Lakeside 跨年有不少活動，可先問飯店有無特別跨年晚餐安排</div>
+        </div>
+      </div>
+
+      <div class="warn-box"><strong>⚠️ 健行提醒：</strong>嚮導尚未確認，路線可能微調。山上只收現金（NPR），記得帶足！ACAP + TIMS 許可證在 Nayapul 現辦，需要護照。</div>
+      <div class="tip-box"><strong>💡 Day 2 地獄天梯技巧：</strong>保持穩定節奏、每 30 分鐘停下喝水，不要和隊友比速度。腳踝護具可減少疲勞。</div>
+    </div>
+  </div>
+
+  <!-- 01/01 藍毗尼 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-date">01/01 Fri</span>
+      <div><div class="day-title">🕌 新年！藍毗尼 佛陀誕生地</div><div class="day-subtitle">U4 681 博卡拉 → 藍毗尼</div></div>
+      <span class="day-chevron">›</span>
+    </div>
+    <div class="day-body">
+      <div class="activity flight">
+        <div class="activity-title">✈️ U4 681 博卡拉 → 藍毗尼（Bhairahawa）</div>
+        <div class="activity-detail">PKR 出發 11:55 → BWA 抵達 12:15</div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🌿 摩耶夫人寺（Maya Devi Temple）</div>
+        <div class="activity-detail">佛陀誕生地標誌石，UNESCO 世界遺產。旁邊有聖水池 Puskarini，據傳是摩耶夫人沐浴之地。<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Maya+Devi+Temple+Lumbini+Nepal" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🛕 各國佛寺區漫遊</div>
+        <div class="activity-detail">藍毗尼園區有來自世界各地的佛寺，中華寺、德國寺、韓國寺各有特色，可租腳踏車遊覽（約 NPR 200–300）<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Lumbini+Garden+Nepal" target="_blank">📍 Lumbini 園區</a>
+        </div>
+      </div>
+      <div class="activity hotel">
+        <div class="activity-title">🏨 Hotel Ocean</div>
+        <div class="activity-detail">NT1,263 / 兩房含早餐・現場付<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Ocean+Lumbini+Nepal" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01/02 KTM -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-date">01/02 Sat</span>
+      <div><div class="day-title">🏙️ 回加德滿都・廣場 + 購物</div><div class="day-subtitle">YT872 藍毗尼 → 加德滿都</div></div>
+      <span class="day-chevron">›</span>
+    </div>
+    <div class="day-body">
+      <div class="activity flight">
+        <div class="activity-title">✈️ YT872 藍毗尼 → 加德滿都</div>
+        <div class="activity-detail">BWA 出發 09:00 → KTM 抵達 09:30</div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🏛️ 加德滿都杜巴廣場（Kathmandu Durbar Square）</div>
+        <div class="activity-detail">舊皇宮廣場，古廟密集，也可找活女神庫瑪麗打招呼。<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Kathmandu+Durbar+Square+Nepal" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🛍️ 泰美爾區購物（Thamel）</div>
+        <div class="activity-detail">紀念品、尼泊爾羊毛製品、香料、唐卡畫，是最集中的購物區。記得砍價！<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Thamel+Kathmandu+Nepal" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🐒 猴廟（Swayambhunath Stupa）</div>
+        <div class="activity-detail">爬 365 級台階，俯瞰加德滿都全景，佛塔四面的大眼睛超有特色。<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Swayambhunath+Stupa+Kathmandu" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity hotel">
+        <div class="activity-title">🏨 Tulsi KTM Hotel</div>
+        <div class="activity-detail">NT3,590 / 兩房含早餐 + 一趟機場接送・現場付<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Tulsi+KTM+Hotel+Kathmandu" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01/03 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-date">01/03 Sun</span>
+      <div><div class="day-title">🔥 火葬場 + 博達拿 + 深夜飛香港</div><div class="day-subtitle">CX0640 深夜離境</div></div>
+      <span class="day-chevron">›</span>
+    </div>
+    <div class="day-body">
+      <div class="activity">
+        <div class="activity-title">🔥 帕斯帕提納寺（Pashupatinath Temple）</div>
+        <div class="activity-detail">印度教重要聖地，河邊火葬場（Ghat）可在對岸觀看。莊嚴肅穆，拍照請尊重。<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Pashupatinath+Temple+Kathmandu" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="activity-title">🧿 博達拿大佛塔（Boudhanath Stupa）</div>
+        <div class="activity-detail">世界最大佛塔之一，藏人文化重心，繞塔行走是在地體驗。黃昏燈亮最美。<br>
+          <a href="https://www.google.com/maps/search/?api=1&query=Boudhanath+Stupa+Kathmandu" target="_blank">📍 Google 地圖</a>
+        </div>
+      </div>
+      <div class="activity flight">
+        <div class="activity-title">✈️ CX0640 加德滿都 → 香港</div>
+        <div class="activity-detail">KTM TI 出發 22:55 → HKG T1 翌日 05:25</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01/04 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-date">01/04 Mon</span>
+      <div><div class="day-title">🏠 回台灣</div><div class="day-subtitle">CX0498 香港 → 台北</div></div>
+      <span class="day-chevron">›</span>
+    </div>
+    <div class="day-body">
+      <div class="activity flight">
+        <div class="activity-title">✈️ CX0498 香港 → 台北</div>
+        <div class="activity-detail">HKG T1 出發 07:00 → TPE T1 抵達 08:40</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ===================== INFO ===================== -->
+<div id="info" class="tab-content">
+<div class="section-inner">
+  <div class="section-title">實用資訊</div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>📱 SIM 卡</h4>
+      <ul>
+        <li><strong>推薦：</strong>Ncell 或 NTC</li>
+        <li>機場入境大廳即可購買</li>
+        <li>約 NPR 500–700 含數據</li>
+        <li>山上可能無訊號</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>📋 入山許可</h4>
+      <ul>
+        <li><strong>ACAP 許可：</strong>USD 30 / 人</li>
+        <li><strong>TIMS 卡：</strong>USD 20 / 人</li>
+        <li>在 Nayapul 辦公室現辦</li>
+        <li>需攜帶護照正本</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>💊 高山反應</h4>
+      <ul>
+        <li>最高 3,210m，風險相對低</li>
+        <li>緩慢爬升、多喝水</li>
+        <li>可備高山藥 Diamox</li>
+        <li>頭痛立刻下撤</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>🌡 12月天氣</h4>
+      <ul>
+        <li>博卡拉白天 15–20°C</li>
+        <li>Ghorepani 夜晚 0–5°C</li>
+        <li>Poon Hill 頂可能積雪</li>
+        <li>日間晴朗，夜間寒冷</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>🏥 緊急聯絡</h4>
+      <ul>
+        <li><strong>台灣駐尼泊爾辦事處</strong></li>
+        <li>+977-1-4499450</li>
+        <li><strong>尼泊爾警察：</strong>100</li>
+        <li><strong>救護車：</strong>102</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>🔌 其他資訊</h4>
+      <ul>
+        <li>插頭：C/D/M 型（帶轉接頭）</li>
+        <li>電壓：230V / 50Hz</li>
+        <li>時差：台灣 -2:15</li>
+        <li>簽證：落地簽 USD 30/15天</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin-top:16px"><strong>💡 健行山上：</strong>只收現金 NPR，ATM 在 Nayapul 前最後一個，記得提前領足。充電要在 Tea House 付費（約 NPR 100–200），建議帶行動電源。</div>
+  <div class="warn-box"><strong>⚠️ 飲水：</strong>山上不要直接喝生水，Tea House 有熱水（可能收費）或帶淨水錠。城市內買礦泉水。</div>
+</div>
+</div>
+
+<!-- ===================== TRANSPORT ===================== -->
+<div id="transport" class="tab-content">
+<div class="section-inner">
+  <div class="section-title">交通總覽</div>
+
+  <table class="resp-table">
+    <thead><tr><th>日期</th><th>航班</th><th>路線</th><th>時間</th></tr></thead>
+    <tbody>
+      <tr><td>12/24</td><td>CX0531</td><td>TPE T1 → HKG T1</td><td>20:15–22:20</td></tr>
+      <tr><td>12/25</td><td>CX0603</td><td>HKG T1 → KTM TI</td><td>18:20–21:30</td></tr>
+      <tr><td>12/27</td><td>U4 605</td><td>KTM → PKR</td><td>09:05–09:30</td></tr>
+      <tr><td>01/01</td><td>U4 681</td><td>PKR → BWA</td><td>11:55–12:15</td></tr>
+      <tr><td>01/02</td><td>YT872</td><td>BWA → KTM</td><td>09:00–09:30</td></tr>
+      <tr><td>01/03</td><td>CX0640</td><td>KTM TI → HKG T1</td><td>22:55–05:25+1</td></tr>
+      <tr><td>01/04</td><td>CX0498</td><td>HKG T1 → TPE T1</td><td>07:00–08:40</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title" style="margin-top:28px">在地交通</div>
+  <div class="tip-box"><strong>🚕 城市內：</strong>加德滿都 / 博卡拉建議搭 Pathao 或 InDrive（類 Grab，叫車 App），比街頭計程車便宜且不用議價。</div>
+  <div class="tip-box"><strong>🚙 健行接駁：</strong>博卡拉到 Nayapul 搭 Jeep（包車約 NPR 3,000–4,000 / 輛，四人分攤很划算），約 1.5–2 小時。</div>
+  <div class="tip-box"><strong>✈️ 尼泊爾內陸航班：</strong>常因天氣延誤，建議當天早點到機場，保持彈性。</div>
+  <div class="warn-box"><strong>⚠️ Google Maps 開車模式：</strong>在尼泊爾山區路況差，建議以步行模式搜尋景點位置，或直接把景點名稱貼給司機看。</div>
+</div>
+</div>
+
+<!-- ===================== FOOD ===================== -->
+<div id="food" class="tab-content">
+<div class="section-inner">
+  <div class="section-title">飲食指南</div>
+
+  <div class="tip-box"><strong>🍚 Dal Bhat（豆飯套餐）</strong><br>尼泊爾國民主食，豆湯 + 米飯 + 咖哩馬鈴薯 + 炒蔬菜，重點是<strong>無限加飯</strong>！健行中最推薦，補充熱量又在地。NPR 250–500 / 份</div>
+  <div class="tip-box"><strong>🫔 Momo（尼泊爾餃子）</strong><br>蒸或炸餃子，有肉餡或蔬菜餡，搭配辣醬，是最受歡迎的街頭小食。NPR 150–300 / 份</div>
+  <div class="tip-box"><strong>🫕 Thakali 套餐</strong><br>比 Dal Bhat 更豐盛的山區傳統套餐，附各式配菜，是 Ghorepani / Ghandruk 區特色</div>
+  <div class="tip-box"><strong>🍮 Juju Dhau（國王優格）</strong><br>巴克塔普爾名物！陶碗裝的濃郁甜優格，整趟旅程最特別的甜食</div>
+  <div class="tip-box"><strong>☕ 奶茶 / Masala Chai</strong><br>山上最重要的暖身飲料，每到 Tea House 先點一杯，NPR 80–150</div>
+
+  <div class="section-title" style="margin-top:24px">飲食安全</div>
+  <div class="warn-box"><strong>⚠️ 避免：</strong>生食蔬菜沙拉、冰塊、路邊切好的水果。城市內選有廚房的餐廳，山上 Tea House 食物通常安全。</div>
+  <div class="warn-box"><strong>⚠️ 素食友善：</strong>尼泊爾對素食者非常友善，餐廳幾乎都有 veg 選項，Dal Bhat 也有全素版本</div>
+
+  <div class="section-title" style="margin-top:24px">推薦餐廳</div>
+  <div class="info-card" style="margin-bottom:12px">
+    <h4>🍽 博卡拉湖邊</h4>
+    <ul>
+      <li><strong>Moondance Restaurant</strong> — 西式 + 尼泊爾菜，觀湖景</li>
+      <li><strong>Busy Bee Cafe</strong> — 現場音樂表演，氣氛佳</li>
+      <li><strong>OR2K</strong> — 中東風格，蔬食選項豐富</li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h4>🍽 加德滿都泰美爾</h4>
+    <ul>
+      <li><strong>Fire and Ice Pizzeria</strong> — 道地義式披薩，觀光客必去</li>
+      <li><strong>Thamel House Restaurant</strong> — 傳統尼泊爾菜，文化體驗</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- ===================== MONEY ===================== -->
+<div id="money" class="tab-content">
+<div class="section-inner">
+  <div class="section-title">換錢 & 花費參考</div>
+
+  <table class="resp-table">
+    <thead><tr><th>幣別</th><th>兌換率（參考）</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>USD 1</td><td>≈ NPR 135–138</td><td>在當地換最划算</td></tr>
+      <tr><td>TWD 1000</td><td>≈ NPR 4,200–4,400</td><td>建議帶 USD 現鈔換</td></tr>
+      <tr><td>HKD 100</td><td>≈ NPR 1,700</td><td>過境香港順手換</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title" style="margin-top:24px">換錢建議</div>
+  <div class="tip-box"><strong>✅ 最佳策略：</strong>帶 USD 現鈔到尼泊爾換 NPR，匯率比在台灣換好很多。加德滿都泰美爾區的民間換匯所匯率通常優於銀行（但注意正規店家）。</div>
+  <div class="tip-box"><strong>🏧 ATM：</strong>加德滿都 / 博卡拉市區均有，手續費約 NPR 500 / 次。Nayapul 前有 ATM，進山後就沒有了。</div>
+  <div class="warn-box"><strong>⚠️ 山上全現金：</strong>Tea House、入山許可、嚮導費、背夫費均需現金 NPR，出發前一定要備足！</div>
+
+  <div class="section-title" style="margin-top:24px">花費參考（每人每天）</div>
+  <table class="resp-table">
+    <thead><tr><th>項目</th><th>費用（NPR）</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>Tea House 住宿</td><td>300–600</td><td>通常含早晚餐</td></tr>
+      <tr><td>一餐 Dal Bhat</td><td>250–500</td><td>無限加飯</td></tr>
+      <tr><td>飲料 / 零食</td><td>150–300</td><td>山上比城市貴</td></tr>
+      <tr><td>嚮導費（每日）</td><td>2,000–3,000</td><td>四人分攤</td></tr>
+      <tr><td>背夫費（每日）</td><td>1,200–1,800</td><td>可選，強烈推薦</td></tr>
+      <tr><td>飛行傘</td><td>≈ USD 70–100</td><td>博卡拉現場購買</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!-- ===================== PACKING ===================== -->
+<div id="packing" class="tab-content">
+<div class="section-inner">
+  <div class="section-title">打包清單</div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>👟 健行裝備</h4>
+      <ul>
+        <li>健行登山鞋（防滑必備）</li>
+        <li>登山杖（可租借）</li>
+        <li>腳踝護具（推薦）</li>
+        <li>厚棉襪 × 3–4 雙</li>
+        <li>輕量雨衣 / 防水外套</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>🧥 衣物</h4>
+      <ul>
+        <li>羽絨外套（夜晚 Ghorepani 必備）</li>
+        <li>排汗長袖 × 3–4</li>
+        <li>保暖中層（羊毛或刷毛）</li>
+        <li>帽子 + 手套（山頂用）</li>
+        <li>城市輕便服裝</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>🩺 醫藥</h4>
+      <ul>
+        <li>腸胃藥 + 止瀉藥</li>
+        <li>退燒止痛藥</li>
+        <li>肌肉痠痛貼布</li>
+        <li>高山藥 Diamox（備用）</li>
+        <li>消毒酒精 + OK 繃</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>💡 電子 & 其他</h4>
+      <ul>
+        <li>頭燈 + 備用電池（凌晨登頂必備）</li>
+        <li>行動電源 × 2</li>
+        <li>充電器 + 轉接插頭</li>
+        <li>淨水錠 / 過濾吸管</li>
+        <li>護照影本備份</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>🎒 背包建議</h4>
+      <ul>
+        <li>健行：30–40L 登山背包</li>
+        <li>城市：城市後背包</li>
+        <li>大行李可寄放博卡拉飯店</li>
+        <li>進山只帶必要物品</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>📋 証件 & 金錢</h4>
+      <ul>
+        <li>護照正本</li>
+        <li>USD 現鈔（換 NPR）</li>
+        <li>信用卡（城市備用）</li>
+        <li>旅遊保險單</li>
+        <li>緊急聯絡資訊</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin-top:16px"><strong>💡 行李策略：</strong>大行李箱放博卡拉飯店寄存，進山只帶 30–40L 的背包。如果請背夫，他通常幫背 10–12kg，你只需背攻頂小包（水、相機、零食）。</div>
+</div>
+</div>
+
+<!-- ===================== EXPENSE TRACKER ===================== -->
+<div id="expense" class="tab-content">
+<div class="expense-section">
+<div class="expense-inner">
+
+  <div class="exp-header">
+    <div class="exp-title">🧾 旅遊記帳</div>
+    <div>
+      <span class="sync-badge" id="syncBadge">同步中…</span>
+    </div>
+  </div>
+  <div class="exp-sync" id="lastSync">資料透過雲端同步・任何人任何裝置都能看到</div>
+
+  <!-- Summary -->
+  <div class="summary-grid" id="summaryGrid">
+    <div class="sum-card"><div class="sum-name">🔴 Red</div><div class="sum-amount" id="sum-Red">--</div></div>
+    <div class="sum-card"><div class="sum-name">🟤 Wallace</div><div class="sum-amount" id="sum-Wallace">--</div></div>
+    <div class="sum-card"><div class="sum-name">🟡 Coco</div><div class="sum-amount" id="sum-Coco">--</div></div>
+    <div class="sum-card"><div class="sum-name">🔵 小爛</div><div class="sum-amount" id="sum-小爛">--</div></div>
+  </div>
+  <div class="sum-total">
+    <span style="font-size:14px; color:rgba(255,255,255,0.7)">總花費</span>
+    <span style="font-size:22px; font-weight:800;" id="totalAmt">NT$ 0</span>
+  </div>
+
+  <!-- 分攤計算 -->
+  <div class="split-card" id="splitCard" style="display:none">
+    <h4>⚖️ 分攤計算（誰欠誰多少）</h4>
+    <div id="splitResult"></div>
+  </div>
+
+  <!-- Add Expense Form -->
+  <div class="exp-form">
+    <label>項目名稱</label>
+    <input type="text" id="expName" placeholder="例如：飛行傘、晚餐、飯店">
+    <div class="exp-row">
+      <div>
+        <label>金額</label>
+        <input type="number" id="expAmount" placeholder="0">
+      </div>
+      <div>
+        <label>幣別</label>
+        <select id="expCurrency">
+          <option value="TWD">TWD 台幣</option>
+          <option value="NPR">NPR 尼泊爾盧比</option>
+          <option value="USD">USD 美金</option>
+          <option value="HKD">HKD 港幣</option>
+        </select>
+      </div>
+    </div>
+    <label>由誰付款</label>
+    <select id="expPayer">
+      <option value="Red">🔴 Red</option>
+      <option value="Wallace">🟤 Wallace</option>
+      <option value="Coco">🟡 Coco</option>
+      <option value="小爛">🔵 小爛</option>
+    </select>
+    <label>分攤人員（可多選）</label>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;" id="splitPersons">
+      <label style="display:flex;align-items:center;gap:4px;color:white;font-size:13px;"><input type="checkbox" value="Red" checked> 🔴 Red</label>
+      <label style="display:flex;align-items:center;gap:4px;color:white;font-size:13px;"><input type="checkbox" value="Wallace" checked> 🟤 Wallace</label>
+      <label style="display:flex;align-items:center;gap:4px;color:white;font-size:13px;"><input type="checkbox" value="Coco" checked> 🟡 Coco</label>
+      <label style="display:flex;align-items:center;gap:4px;color:white;font-size:13px;"><input type="checkbox" value="小爛" checked> 🔵 小爛</label>
+    </div>
+    <label>類別</label>
+    <select id="expCategory">
+      <option value="🍽 餐飲">🍽 餐飲</option>
+      <option value="🏨 住宿">🏨 住宿</option>
+      <option value="✈️ 交通">✈️ 交通</option>
+      <option value="🎯 活動">🎯 活動</option>
+      <option value="🛍 購物">🛍 購物</option>
+      <option value="💊 藥品">💊 藥品</option>
+      <option value="📝 其他">📝 其他</option>
+    </select>
+    <label>備註（選填）</label>
+    <input type="text" id="expNote" placeholder="例如：加德滿都博達拿入場費">
+    <button class="add-btn" onclick="addExpense()">＋ 新增記錄</button>
+  </div>
+
+  <!-- Expense List -->
+  <div class="expense-list" id="expenseList">
+    <div class="loading-msg">載入記帳資料中…</div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+// ===== NAV TABS =====
+const navLinks = document.querySelectorAll('.nav-link');
+const tabContents = document.querySelectorAll('.tab-content');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const tab = link.dataset.tab;
+    navLinks.forEach(l => l.classList.remove('active'));
+    tabContents.forEach(t => t.classList.remove('active'));
+    link.classList.add('active');
+    document.getElementById(tab).classList.add('active');
+    window.scrollTo(0, 0);
+  });
+});
+
+// ===== DAY CARDS =====
+function toggleDay(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// ===== ELEVATION CHART =====
+const points = [
+  {m:1070, label:'Nayapul'},
+  {m:1577, label:'Tikhe'},
+  {m:1960, label:'Ulleri'},
+  {m:2874, label:'Ghore'},
+  {m:3210, label:'Poon\nHill'},
+  {m:2700, label:'Tada\npani'},
+  {m:1940, label:'Ghan\ndruk'},
+  {m:1070, label:'Nay.\nEnd'},
+];
+const maxM = 3500;
+const chart = document.getElementById('elevChart');
+points.forEach(p => {
+  const h = Math.round((p.m / maxM) * 76);
+  const wrap = document.createElement('div');
+  wrap.className = 'elev-bar-wrap';
+  wrap.innerHTML = `<div class="elev-m">${p.m}m</div><div class="elev-bar" style="height:${h}px"></div><div class="elev-label">${p.label}</div>`;
+  chart.appendChild(wrap);
+});
+
+// ===== EXPENSE TRACKER WITH PERSISTENT STORAGE =====
+const STORAGE_KEY = 'nepal2026_expenses';
+const PERSONS = ['Red', 'Wallace', 'Coco', '小爛'];
+const PERSON_EMOJI = {Red:'🔴', Wallace:'🟤', Coco:'🟡', '小爛':'🔵'};
+
+// FX rates to TWD
+const FX = { TWD: 1, NPR: 0.234, USD: 32.5, HKD: 4.15 };
+
+let expenses = [];
+
+async function loadExpenses() {
+  setBadge('syncing', '同步中…');
+  try {
+    const result = await window.storage.get(STORAGE_KEY, true); // shared=true
+    if (result && result.value) {
+      expenses = JSON.parse(result.value);
+    } else {
+      expenses = [];
+    }
+    renderAll();
+    setBadge('ok', '已同步 ✓');
+    document.getElementById('lastSync').textContent = '最後同步：' + new Date().toLocaleTimeString('zh-TW');
+  } catch (e) {
+    // Key doesn't exist yet, start fresh
+    expenses = [];
+    renderAll();
+    setBadge('ok', '雲端就緒 ✓');
+  }
+}
+
+async function saveExpenses() {
+  setBadge('syncing', '儲存中…');
+  try {
+    await window.storage.set(STORAGE_KEY, JSON.stringify(expenses), true); // shared=true
+    setBadge('ok', '已同步 ✓');
+    document.getElementById('lastSync').textContent = '最後同步：' + new Date().toLocaleTimeString('zh-TW');
+  } catch (e) {
+    setBadge('error', '同步失敗 ✗');
+  }
+}
+
+function setBadge(type, text) {
+  const badge = document.getElementById('syncBadge');
+  badge.className = 'sync-badge ' + (type === 'ok' ? '' : type);
+  badge.textContent = text;
+}
+
+function toTWD(amount, currency) {
+  return amount * (FX[currency] || 1);
+}
+
+function addExpense() {
+  const name = document.getElementById('expName').value.trim();
+  const amount = parseFloat(document.getElementById('expAmount').value);
+  const currency = document.getElementById('expCurrency').value;
+  const payer = document.getElementById('expPayer').value;
+  const category = document.getElementById('expCategory').value;
+  const note = document.getElementById('expNote').value.trim();
+  const splitChecks = document.querySelectorAll('#splitPersons input[type=checkbox]:checked');
+  const splitWith = Array.from(splitChecks).map(c => c.value);
+
+  if (!name || isNaN(amount) || amount <= 0 || splitWith.length === 0) {
+    alert('請填寫項目名稱、金額，並選擇至少一位分攤人員。');
+    return;
+  }
+
+  const exp = {
+    id: Date.now(),
+    name, amount, currency, payer, category, note, splitWith,
+    twdAmount: toTWD(amount, currency),
+    date: new Date().toLocaleDateString('zh-TW', {month:'2-digit', day:'2-digit'})
+  };
+
+  expenses.unshift(exp);
+  saveExpenses();
+  renderAll();
+
+  document.getElementById('expName').value = '';
+  document.getElementById('expAmount').value = '';
+  document.getElementById('expNote').value = '';
+}
+
+function deleteExpense(id) {
+  if (!confirm('確定刪除這筆記錄？')) return;
+  expenses = expenses.filter(e => e.id !== id);
+  saveExpenses();
+  renderAll();
+}
+
+function renderAll() {
+  renderSummary();
+  renderList();
+  renderSplit();
+}
+
+function renderSummary() {
+  const paid = {Red:0, Wallace:0, Coco:0, '小爛':0};
+  expenses.forEach(e => { paid[e.payer] = (paid[e.payer] || 0) + e.twdAmount; });
+  PERSONS.forEach(p => {
+    const el = document.getElementById('sum-' + p);
+    if (el) el.textContent = 'NT$ ' + Math.round(paid[p] || 0).toLocaleString();
+  });
+  const total = expenses.reduce((s, e) => s + e.twdAmount, 0);
+  document.getElementById('totalAmt').textContent = 'NT$ ' + Math.round(total).toLocaleString();
+}
+
+function renderList() {
+  const list = document.getElementById('expenseList');
+  if (expenses.length === 0) {
+    list.innerHTML = '<div class="loading-msg">還沒有記帳記錄，新增第一筆吧！</div>';
+    return;
+  }
+  list.innerHTML = expenses.map(e => `
+    <div class="exp-item">
+      <div class="exp-emoji">${e.category.split(' ')[0]}</div>
+      <div class="exp-info">
+        <div class="exp-name">${e.name}</div>
+        <div class="exp-meta">
+          <span class="cat-badge">${e.category}</span>
+          ${PERSON_EMOJI[e.payer]} ${e.payer} 付・分攤：${e.splitWith.map(p=>PERSON_EMOJI[p]+p).join('、')}
+          ${e.note ? '・' + e.note : ''}・${e.date}
+        </div>
+      </div>
+      <div style="text-align:right; flex-shrink:0;">
+        <div class="exp-amount">${e.currency === 'TWD' ? '' : e.currency + ' '}${e.amount.toLocaleString()}</div>
+        ${e.currency !== 'TWD' ? `<div style="font-size:11px;color:rgba(255,255,255,0.4)">≈ NT$${Math.round(e.twdAmount).toLocaleString()}</div>` : ''}
+      </div>
+      <button class="exp-del" onclick="deleteExpense(${e.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+function renderSplit() {
+  if (expenses.length === 0) {
+    document.getElementById('splitCard').style.display = 'none';
+    return;
+  }
+  document.getElementById('splitCard').style.display = 'block';
+
+  // Calculate net balances
+  const net = {Red:0, Wallace:0, Coco:0, '小爛':0};
+  expenses.forEach(e => {
+    const share = e.twdAmount / e.splitWith.length;
+    e.splitWith.forEach(p => { net[p] = (net[p] || 0) - share; });
+    net[e.payer] = (net[e.payer] || 0) + e.twdAmount;
+  });
+
+  const result = document.getElementById('splitResult');
+  result.innerHTML = PERSONS.map(p => {
+    const amt = Math.round(net[p]);
+    const cls = amt >= 0 ? 'receive' : 'owe';
+    const label = amt >= 0 ? `應收 NT$${amt.toLocaleString()}` : `應補 NT$${Math.abs(amt).toLocaleString()}`;
+    return `<div class="split-row">
+      <span class="split-name">${PERSON_EMOJI[p]} ${p}</span>
+      <span class="split-amt ${cls}">${label}</span>
+    </div>`;
+  }).join('');
+}
+
+// Init
+loadExpenses();
+// Auto-refresh every 60 seconds (for multi-device sync)
+setInterval(loadExpenses, 60000);
+</script>
+</body>
+</html>
