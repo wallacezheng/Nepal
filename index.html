@@ -831,6 +831,9 @@
 </div>
 
 <script>
+// Firebase REST API — 不需要 SDK，直接 fetch
+const DB_URL = 'https://nepal-6148b-default-rtdb.firebaseio.com/nepal2026/expenses';
+
 // ===== NAV TABS =====
 const navLinks = document.querySelectorAll('.nav-link');
 const tabContents = document.querySelectorAll('.tab-content');
@@ -874,55 +877,61 @@ points.forEach(p => {
   chart.appendChild(wrap);
 });
 
-// ===== EXPENSE TRACKER WITH PERSISTENT STORAGE =====
-const STORAGE_KEY = 'nepal2026_expenses';
+// ===== EXPENSE TRACKER — Firebase REST API =====
 const PERSONS = ['Red', 'Wallace', 'Coco', '小爛'];
 const PERSON_EMOJI = {Red:'🔴', Wallace:'🟤', Coco:'🟡', '小爛':'🔵'};
-
-// FX rates to TWD
 const FX = { TWD: 1, NPR: 0.234, USD: 32.5, HKD: 4.15 };
-
 let expenses = [];
-
-async function loadExpenses() {
-  setBadge('syncing', '同步中…');
-  try {
-    const result = await window.storage.get(STORAGE_KEY, true); // shared=true
-    if (result && result.value) {
-      expenses = JSON.parse(result.value);
-    } else {
-      expenses = [];
-    }
-    renderAll();
-    setBadge('ok', '已同步 ✓');
-    document.getElementById('lastSync').textContent = '最後同步：' + new Date().toLocaleTimeString('zh-TW');
-  } catch (e) {
-    // Key doesn't exist yet, start fresh
-    expenses = [];
-    renderAll();
-    setBadge('ok', '雲端就緒 ✓');
-  }
-}
-
-async function saveExpenses() {
-  setBadge('syncing', '儲存中…');
-  try {
-    await window.storage.set(STORAGE_KEY, JSON.stringify(expenses), true); // shared=true
-    setBadge('ok', '已同步 ✓');
-    document.getElementById('lastSync').textContent = '最後同步：' + new Date().toLocaleTimeString('zh-TW');
-  } catch (e) {
-    setBadge('error', '同步失敗 ✗');
-  }
-}
 
 function setBadge(type, text) {
   const badge = document.getElementById('syncBadge');
   badge.className = 'sync-badge ' + (type === 'ok' ? '' : type);
   badge.textContent = text;
 }
-
 function toTWD(amount, currency) {
   return amount * (FX[currency] || 1);
+}
+
+async function loadExpenses() {
+  setBadge('syncing', '同步中…');
+  try {
+    const res = await fetch(DB_URL + '.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    expenses = data ? Object.values(data).sort((a, b) => b.id - a.id) : [];
+    renderAll();
+    setBadge('ok', '已同步 ✓');
+    document.getElementById('lastSync').textContent = '最後同步：' + new Date().toLocaleTimeString('zh-TW');
+  } catch (e) {
+    setBadge('error', '連線失敗 ✗');
+    document.getElementById('lastSync').textContent = '錯誤：' + e.message;
+  }
+}
+
+async function saveExpense(exp) {
+  setBadge('syncing', '儲存中…');
+  try {
+    const res = await fetch(DB_URL + '/' + exp.id + '.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(exp)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    await loadExpenses();
+  } catch (e) {
+    setBadge('error', '儲存失敗 ✗');
+    alert('儲存失敗：' + e.message);
+  }
+}
+
+async function removeExpense(id) {
+  setBadge('syncing', '刪除中…');
+  try {
+    await fetch(DB_URL + '/' + id + '.json', { method: 'DELETE' });
+    await loadExpenses();
+  } catch (e) {
+    setBadge('error', '刪除失敗 ✗');
+  }
 }
 
 function addExpense() {
@@ -939,18 +948,13 @@ function addExpense() {
     alert('請填寫項目名稱、金額，並選擇至少一位分攤人員。');
     return;
   }
-
   const exp = {
     id: Date.now(),
     name, amount, currency, payer, category, note, splitWith,
     twdAmount: toTWD(amount, currency),
     date: new Date().toLocaleDateString('zh-TW', {month:'2-digit', day:'2-digit'})
   };
-
-  expenses.unshift(exp);
-  saveExpenses();
-  renderAll();
-
+  saveExpense(exp);
   document.getElementById('expName').value = '';
   document.getElementById('expAmount').value = '';
   document.getElementById('expNote').value = '';
@@ -958,9 +962,7 @@ function addExpense() {
 
 function deleteExpense(id) {
   if (!confirm('確定刪除這筆記錄？')) return;
-  expenses = expenses.filter(e => e.id !== id);
-  saveExpenses();
-  renderAll();
+  removeExpense(id);
 }
 
 function renderAll() {
@@ -1035,8 +1037,7 @@ function renderSplit() {
 
 // Init
 loadExpenses();
-// Auto-refresh every 60 seconds (for multi-device sync)
-setInterval(loadExpenses, 60000);
+setInterval(loadExpenses, 30000);
 </script>
 </body>
 </html>
